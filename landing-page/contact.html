@@ -1,413 +1,76 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>צור קשר | טווים חשיבה – זוהר סלע לוי</title>
-  <meta name="description" content="רוצים לשמוע עוד? השאירו פרטים ונחזור אליכם עם הצעה מותאמת." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --teal:   #a8e0dc; --teal-d:  #72c4be;
-      --lav:    #c5b8e8; --lav-d:   #a898d0;
-      --lime:   #d4e84a; --lime-d:  #b8cc20;
-      --peach:  #f5c87a;
-      --white:  #ffffff; --text:    #1a1a1a;
-      --muted:  #5a5a5a; --light:   #f6f6f4;
-      --border: #e0e0e0; --r: 20px; --r-lg: 32px;
-    }
-
-    body { font-family: 'Heebo', sans-serif; color: var(--text); background: var(--white); }
-
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; gap: 32px;
-      padding: 0 48px; height: 68px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .logo { text-decoration:none; display:flex; align-items:center; margin-left:auto; }
-    .nav-links { display: flex; gap: 8px; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; padding: 6px 12px; border-radius: 8px; transition: background .2s, color .2s; }
-    .nav-links a:hover, .nav-links a.active { background: var(--light); color: var(--text); }
-    .nav-links li { position:relative; }
-    .nav-links li:hover .dropdown { opacity:1; visibility:visible; transform:translateY(0); }
-    .dropdown { position:absolute; top:calc(100% + 14px); right:0; background:var(--white); border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); padding:8px; min-width:190px; opacity:0; visibility:hidden; transform:translateY(-8px); transition:all .2s; z-index:200; }
-    .dropdown a { display:block; padding:9px 16px; border-radius:10px; font-size:.88rem; font-weight:600; color:var(--text) !important; text-decoration:none; white-space:nowrap; opacity:1 !important; }
-    .dropdown a:hover { background:var(--light); }
-    .nav-cta { margin-right: auto; background: var(--text); color: var(--white); text-decoration: none; padding: 8px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
-    @media (max-width: 960px) {
-      nav { padding: 0 24px; }
-      .nav-links { display: none; position: absolute; top: 68px; right: 0; left: 0; background: var(--white); flex-direction: column; padding: 16px 24px 24px; border-bottom: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
-      .nav-links.open { display: flex; }
-      .hamburger { display: flex; }
-      .nav-cta { display: none; }
-    }
-
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-      color: var(--white); text-align: center;
-      padding: 100px 24px 80px;
-    }
-    .hero-tag { display: inline-block; background: rgba(255,255,255,.12); color: var(--teal); border: 1px solid rgba(168,224,220,.3); border-radius: 50px; padding: 6px 18px; font-size: 0.85rem; font-weight: 600; margin-bottom: 24px; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
-    .hero p { font-size: 1.15rem; color: rgba(255,255,255,.75); max-width: 560px; margin: 0 auto; }
-
-    /* LAYOUT */
-    .contact-wrap {
-      max-width: 1100px; margin: 0 auto; padding: 80px 24px;
-      display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start;
-    }
-
-    /* FORM */
-    .form-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--r-lg); padding: 48px 40px;
-      box-shadow: 0 4px 32px rgba(0,0,0,.06);
-    }
-    .form-card h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
-    .form-card > p { color: var(--muted); margin-bottom: 32px; }
-
-    .form-group { margin-bottom: 20px; }
-    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%; padding: 12px 16px;
-      border: 1.5px solid var(--border); border-radius: 12px;
-      font-family: 'Heebo', sans-serif; font-size: 0.95rem; color: var(--text);
-      background: var(--light); transition: border-color .2s;
-      outline: none;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--teal-d); background: var(--white); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-    .submit-btn {
-      width: 100%; padding: 16px;
-      background: var(--text); color: var(--white);
-      border: none; border-radius: 14px;
-      font-family: 'Heebo', sans-serif; font-size: 1.05rem; font-weight: 700;
-      cursor: pointer; transition: transform .2s, box-shadow .2s;
-      margin-top: 8px;
-    }
-    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
-
-    .form-note { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 12px; }
-
-    /* SUCCESS */
-    .success-msg {
-      display: none; background: #e8f8f5; border: 1.5px solid var(--teal-d);
-      border-radius: 14px; padding: 24px; text-align: center; margin-top: 24px;
-    }
-    .success-msg .icon { font-size: 2rem; margin-bottom: 8px; }
-    .success-msg p { font-weight: 600; color: #2d8c80; }
-
-    /* SIDEBAR */
-    .sidebar { display: flex; flex-direction: column; gap: 24px; }
-
-    .info-card {
-      background: var(--light); border-radius: var(--r-lg); padding: 32px 28px;
-    }
-    .info-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
-    .info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
-    .info-item:last-child { margin-bottom: 0; }
-    .info-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .info-icon svg { width: 20px; height: 20px; }
-    .info-icon.teal { background: var(--teal); }
-    .info-icon.lav { background: var(--lav); }
-    .info-icon.lime { background: var(--lime); }
-    .info-icon.peach { background: var(--peach); }
-    .info-item-body strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
-    .info-item-body span { font-size: 0.85rem; color: var(--muted); }
-    .info-item-body a { color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-    .info-item-body a:hover { text-decoration: underline; }
-
-    .promise-card {
-      background: linear-gradient(135deg, #1a1a2e, #0f3460);
-      color: var(--white); border-radius: var(--r-lg); padding: 32px 28px;
-    }
-    .promise-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; color: var(--teal); }
-    .promise-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .promise-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: rgba(255,255,255,.85); }
-    .promise-list li::before { content: '✓'; color: var(--lime); font-weight: 700; flex-shrink: 0; }
-
-    /* SERVICES PICKER */
-    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-    .service-opt { position: relative; }
-    .service-opt input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
-    .service-opt label {
-      display: block; padding: 10px 14px;
-      border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer;
-      text-align: center; background: var(--light); transition: .2s;
-    }
-    .service-opt input:checked + label { border-color: var(--teal-d); background: rgba(168,224,220,.2); color: #2d8c80; }
-
-    /* FOOTER */
-    footer {
-      background: var(--text); color: rgba(255,255,255,.6);
-      text-align: center; padding: 48px 24px 32px;
-      font-size: 0.85rem;
-    }
-    footer .footer-logo { display:flex; align-items:center; margin-bottom: 8px; }
-
-    @media (max-width: 900px) {
-      .contact-wrap { grid-template-columns: 1fr; }
-      .sidebar { order: -1; }
-      .form-card { padding: 32px 24px; }
-    }
-    @media (max-width: 480px) {
-      .form-row { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>צור קשר | טווים חשיבה</title>
+<meta name="description" content="ספרו על הארגון שלכם ונחזור עם הצעה מותאמת, בלי התחייבות. טלפון 054-2599005." />
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="d.css" />
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="logo"><img src="logo.png" alt="טווים חשיבה" style="height:36px;display:block;" /></a>
-  <ul class="nav-links">
-    <li><a href="yiutz.html">ייעוץ ארגוני</a></li>
-    <li><a href="sadnaot.html">סדנאות ▾</a>
-      <div class="dropdown">
-        <a href="sadna-kobaat.html">כובעי חשיבה</a>
-        <a href="sadna-tzevet.html">עבודת צוות</a>
-        <a href="sadna-mapa.html">מפת חשיבה</a>
-        <a href="sadna-pitaron.html">פתרון בעיות</a>
-      </div>
-    </li>
-    <li><a href="kurs.html">קורסים ▾</a>
-      <div class="dropdown">
-        <a href="kurs.html">קורס מנהלים</a>
-      </div>
-    </li>
-    <li><a href="about.html">אודותנו</a></li>
-    <li><a href="articles.html">מאמרים ▾</a>
-      <div class="dropdown">
-        <a href="articles.html">חשיבה יצירתית בצוותים</a>
-        <a href="articles.html">קיום ישיבות אפקטיביות</a>
-        <a href="articles.html">סיעור מוחות אפקטיבי</a>
-        <a href="articles.html">צוות מנצח</a>
-      </div>
-    </li>
-  </ul>
-  <a href="contact.html" class="nav-cta active">צור קשר ←</a>
-  <button class="hamburger" aria-label="תפריט" onclick="this.classList.toggle('open');document.querySelector('.nav-links').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-tag">דברו איתנו</div>
-  <h1>בואו נתחיל שיחה</h1>
-  <p>ספרו לנו על הארגון שלכם ונחזור עם הצעה מותאמת — בלי התחייבות, בלי לחץ.</p>
-</section>
-
-<!-- MAIN -->
-<div class="contact-wrap">
-
-  <!-- FORM -->
-  <div class="form-card">
-    <h2>השאירו פרטים</h2>
-    <p>נחזור אליכם תוך יום עסקים</p>
-
-    <form id="contactForm">
-      <input type="hidden" name="access_key" value="7f427524-3e21-49c6-9755-52590f2ee3e2" />
-      <input type="hidden" name="subject" value="פנייה חדשה מהאתר – טווים חשיבה" />
-      <input type="hidden" name="cc" value="zoharsela12@gmail.com" />
-      <input type="hidden" name="from_name" value="טווים חשיבה – אתר" />
-      <input type="hidden" name="redirect" value="false" />
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="name">שם מלא *</label>
-          <input type="text" id="name" name="name" placeholder="ישראל ישראלי" required />
-        </div>
-        <div class="form-group">
-          <label for="org">ארגון / חברה</label>
-          <input type="text" id="org" name="org" placeholder="שם החברה" />
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="phone">טלפון *</label>
-          <input type="tel" id="phone" name="phone" placeholder="050-0000000" required />
-        </div>
-        <div class="form-group">
-          <label for="email">אימייל</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>במה אתם מתעניינים?</label>
-        <div class="services-grid">
-          <div class="service-opt">
-            <input type="checkbox" id="s1" name="service_yiutz" value="ייעוץ ארגוני" />
-            <label for="s1">ייעוץ ארגוני</label>
-          </div>
-          <div class="service-opt">
-            <input type="checkbox" id="s2" name="service_sadna" value="סדנאות" />
-            <label for="s2">סדנאות</label>
-          </div>
-          <div class="service-opt">
-            <input type="checkbox" id="s3" name="service_kurs" value="קורסים" />
-            <label for="s3">קורסים</label>
-          </div>
-          <div class="service-opt">
-            <input type="checkbox" id="s4" name="service_other" value="אחר" />
-            <label for="s4">אחר / לא בטוח</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="size">גודל הצוות / ארגון</label>
-        <select id="size" name="size">
-          <option value="">בחרו...</option>
-          <option>עד 10 אנשים</option>
-          <option>11–50 אנשים</option>
-          <option>51–200 אנשים</option>
-          <option>200+ אנשים</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">ספרו לנו יותר</label>
-        <textarea id="message" name="message" placeholder="מה האתגר שאתם מתמודדים איתו? מה הייתם רוצים שישתנה?"></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">שלחו את הפנייה ←</button>
-      <p class="form-note">* שדות חובה. לא נשלח ספאם, אף פעם.</p>
-    </form>
-
-    <div class="success-msg" id="successMsg">
-      <div class="icon">✓</div>
-      <p>קיבלנו! נחזור אליכם תוך יום עסקים.</p>
-    </div>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="phero">
+  <div class="top">
+    <a class="mark" href="index.html"><img src="logo.png" alt="טווים חשיבה, לדף הבית" width="150" height="28" /></a>
+    <nav aria-label="ניווט ראשי"><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a><a class="btn" href="contact.html">צור קשר</a></nav>
+    <details class="menu"><summary>תפריט</summary><div class="panel"><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a><a href="contact.html">צור קשר</a></div></details>
   </div>
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-
-    <div class="info-card">
-      <h3>פרטי התקשרות</h3>
-      <div class="info-item">
-        <div class="info-icon teal"><i data-lucide="phone"></i></div>
-        <div class="info-item-body">
-          <strong>טלפון</strong>
-          <a href="tel:0542599005">054-2599005</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon lav"><i data-lucide="mail"></i></div>
-        <div class="info-item-body">
-          <strong>אימייל</strong>
-          <a href="mailto:info@k2think.com">info@k2think.com</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon lime"><i data-lucide="message-circle"></i></div>
-        <div class="info-item-body">
-          <strong>WhatsApp</strong>
-          <a href="https://wa.me/972542599005">שלחו הודעה</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon peach"><i data-lucide="map-pin"></i></div>
-        <div class="info-item-body">
-          <strong>אזור פעילות</strong>
-          <span>ארצי + זום</span>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon lav"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
-        <div class="info-item-body">
-          <strong>אינסטגרם</strong>
-          <a href="https://www.instagram.com/k2think_/" target="_blank" rel="noopener">@k2think_</a>
-        </div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon teal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
-        <div class="info-item-body">
-          <strong>פייסבוק</strong>
-          <a href="https://www.facebook.com/profile.php?id=61560121213511" target="_blank" rel="noopener">טווים חשיבה</a>
-        </div>
-      </div>
+  <div class="disc" aria-hidden="true" style="background:var(--teal)"></div>
+  <div class="copy">
+    <h1><span class="line"><span data-line style="--i:0">בואו נתחיל</span></span><span class="line"><span data-line style="--i:1">שיחה.</span></span></h1>
+    <p>ספרו לי על הארגון שלכם, ואחזור עם הצעה מותאמת. בלי התחייבות ובלי לחץ.</p>
+    <div class="acts"><a class="btn" href="tel:0542599005">054-2599005</a></div>
+  </div>
+</header>
+<main id="main">
+  <section class="sec" style="padding-bottom:var(--gap)">
+    <div class="side" data-reveal>
+      <p>פרטי התקשרות</p>
+      <p>טלפון: <a class="link" href="tel:0542599005">054-2599005</a></p>
+      <p>אימייל: <a class="link" href="mailto:info@k2think.com">info@k2think.com</a></p>
+      <p>וואטסאפ: <a class="link" href="https://wa.me/972542599005">שלחו הודעה</a></p>
+      <p>אינסטגרם: <a class="link" href="https://www.instagram.com/k2think_/">@k2think_</a></p>
+      <p>אזור פעילות: כל הארץ, וגם בזום</p>
+      <p style="margin-top:32px;font-weight:700;color:var(--ink)">מה מחכה לכם</p>
+      <p>תגובה תוך יום עסקים. שיחת היכרות של 20 דקות, ללא עלות. הצעה מותאמת אחרי ההיכרות, וגמישות מלאה בפורמט ובתזמון.</p>
     </div>
-
-    <div class="promise-card">
-      <h3>מה מחכה לכם</h3>
-      <ul class="promise-list">
-        <li>תגובה תוך יום עסקים אחד</li>
-        <li>שיחת היכרות של 20 דק' ללא עלות</li>
-        <li>הצעה מותאמת לאחר ההכרות</li>
-        <li>גמישות מלאה בפורמט ובתזמון</li>
-        <li>ניסיון עם חברות מכל הסקטורים</li>
-      </ul>
-    </div>
-
-  </aside>
-</div>
-
-<!-- FOOTER -->
+    <div class="body" data-reveal><h2>השאירו פרטים</h2><p data-reveal style="margin-bottom:32px">אחזור אליכם תוך יום עסקים.</p><form class="form" data-send="sent-c">
+        <input type="hidden" name="access_key" value="7f427524-3e21-49c6-9755-52590f2ee3e2" />
+        <input type="hidden" name="subject" value="פנייה חדשה מהאתר – טווים חשיבה" />
+        <input type="hidden" name="cc" value="zoharsela12@gmail.com" />
+        <input type="hidden" name="from_name" value="טווים חשיבה – אתר" />
+        <input type="hidden" name="redirect" value="false" />
+        <div><label for="name-c">שם מלא *</label><input type="text" id="name-c" name="name" autocomplete="name" required /></div>
+        <div><label for="phone-c">טלפון *</label><input type="tel" id="phone-c" name="phone" autocomplete="tel" required /></div>
+        <div><label for="email-c">אימייל</label><input type="email" id="email-c" name="email" autocomplete="email" /></div>
+        <div><label for="org-c">ארגון / חברה</label><input type="text" id="org-c" name="org" autocomplete="organization" /></div>
+        <fieldset class="full"><legend>במה אתם מתעניינים?</legend><div class="checks">
+          <label><input type="checkbox" name="service_yiutz" value="ייעוץ ארגוני" />ייעוץ ארגוני</label>
+          <label><input type="checkbox" name="service_sadna" value="סדנאות" />סדנאות</label>
+          <label><input type="checkbox" name="service_kurs" value="קורסים" />קורסים</label>
+          <label><input type="checkbox" name="service_other" value="אחר" />אחר / לא בטוח</label>
+        </div></fieldset>
+        <div class="full"><label for="size-c">גודל הצוות / הארגון</label><select id="size-c" name="size"><option value="">בחרו...</option><option>עד 10 אנשים</option><option>11–50 אנשים</option><option>51–200 אנשים</option><option>200+ אנשים</option></select></div>
+        <div class="full"><label for="msg-c">ספרו לי יותר</label><textarea id="msg-c" name="message" placeholder="מה האתגר? מה הייתם רוצים שישתנה?"></textarea></div>
+        <div class="full"><button class="btn btn--ink" type="submit">שלחו את הפנייה</button></div>
+        <p class="full fine">* שדות חובה. הפרטים נשלחים ישירות אליי ולא מועברים לאף אחד אחר.</p>
+      </form>
+      <p class="sent" id="sent-c" tabindex="-1">קיבלתי, תודה! אחזור אליכם תוך יום עסקים.</p></div>
+  </section>
+</main>
 <footer>
-  <div class="footer-logo"><img src="logo.png" alt="טווים חשיבה" style="height:32px;display:block;filter:brightness(0) invert(1);" /></div>
-  <p>© 2026 זוהר סלע לוי | כל הזכויות שמורות</p>
+  <div class="f-say"><p>סדנאות, קורס מנהלים וייעוץ ארגוני בשיטת כובעי החשיבה.</p><small>© 2026 טווים חשיבה · זוהר סלע לוי · עוסק מורשה 20146366</small></div>
+  <nav class="f-nav" aria-label="שירותים"><span>שירותים</span><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a></nav>
+  <nav class="f-legal" aria-label="סדנאות ומידע"><span>סדנאות</span><a href="sadna-kobaat.html">כובעי החשיבה</a><a href="sadna-tzevet.html">צוות חושב</a><a href="sadna-mapa.html">מפת חשיבה</a><a href="sadna-pitaron.html">סדנת פתרון</a></nav>
+  <div class="f-mail"><span>כתבו או התקשרו</span><a href="mailto:info@k2think.com">info@k2think.com</a><a href="tel:0542599005">054-2599005</a></div>
+  <div class="f-word"><img src="logo.png" alt="טווים חשיבה" width="546" height="104" loading="lazy" /></div>
+  <div class="f-small"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="https://www.instagram.com/k2think_/">אינסטגרם</a><a href="https://www.facebook.com/profile.php?id=61560121213511">פייסבוק</a></div>
+  <a class="f-go" href="contact.html"><b>בואו נדבר</b><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M44 12 12 44M12 18v26h26" fill="none" stroke="currentColor" stroke-width="4" /></svg></a>
 </footer>
-
-<script>
-  const form = document.getElementById('contactForm');
-  const success = document.getElementById('successMsg');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const btn = form.querySelector('.submit-btn');
-    btn.textContent = 'שולח...';
-    btn.disabled = true;
-
-    try {
-      const data = new FormData(form);
-      const services = [...form.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value).join(', ');
-      data.set('services', services || 'לא צוין');
-
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data
-      });
-      const json = await res.json();
-
-      if (json.success) {
-        form.style.display = 'none';
-        success.style.display = 'block';
-      } else {
-        throw new Error(json.message);
-      }
-    } catch {
-      btn.textContent = 'שלחו את הפנייה ←';
-      btn.disabled = false;
-      alert('אירעה שגיאה. נסו שוב או צרו קשר ישירות.');
-    }
-  });
-</script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script>lucide.createIcons({attrs:{strokeWidth:1.6}});</script>
+<script src="d.js"></script>
 </body>
 </html>

@@ -1,410 +1,105 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>טווים חשיבה | לחשוב אחרת. לפעול חכם. להצליח יותר.</title>
-  <meta name="description" content="טווים חשיבה – סדנאות חווייתיות, ייעוץ ארגוני וקורסים לפיתוח מיומנויות חשיבה. זוהר סלע לוי, יועצת ארגונית MA." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal:    #a8e0dc;
-      --teal-d:  #72c4be;
-      --lav:     #c5b8e8;
-      --lav-d:   #a898d0;
-      --lime:    #d4e84a;
-      --lime-d:  #b8cc20;
-      --peach:   #f5c87a;
-      --white:   #ffffff;
-      --text:    #1a1a1a;
-      --muted:   #5a5a5a;
-      --light:   #f6f6f4;
-      --border:  #e0e0e0;
-      --r:       20px;
-      --r-lg:    32px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family:'Heebo',sans-serif; background:var(--white); color:var(--text); line-height:1.7; overflow-x:hidden; }
-
-    /* NAV */
-    nav {
-      position:fixed; top:0; width:100%; z-index:100;
-      background:rgba(255,255,255,0.96); backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--border);
-      padding:0 52px; height:66px;
-      display:flex; align-items:center; justify-content:space-between;
-    }
-    .logo { text-decoration:none; display:flex; align-items:center; }
-    .nav-links { display:flex; gap:24px; list-style:none; font-size:0.88rem; font-weight:500; }
-    .nav-links a { color:var(--text); text-decoration:none; transition:opacity .2s; }
-    .nav-links a:hover { opacity:.55; }
-    .nav-links li { position:relative; }
-    .nav-links li:hover .dropdown { opacity:1; visibility:visible; transform:translateY(0); }
-    .dropdown { position:absolute; top:calc(100% + 14px); right:0; background:var(--white); border-radius:14px; box-shadow:0 8px 32px rgba(0,0,0,.12); padding:8px; min-width:190px; opacity:0; visibility:hidden; transform:translateY(-8px); transition:all .2s; z-index:200; }
-    .dropdown a { display:block; padding:9px 16px; border-radius:10px; font-size:.88rem; font-weight:600; color:var(--text) !important; text-decoration:none; white-space:nowrap; opacity:1 !important; }
-    .dropdown a:hover { background:var(--light); }
-    .nav-cta { background:var(--lime); color:var(--text); padding:9px 22px; border-radius:50px; font-weight:700; font-size:.88rem; text-decoration:none; transition:background .2s; white-space:nowrap; }
-    .nav-cta:hover { background:var(--lime-d); }
-    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
-    .hamburger span { display:block; width:24px; height:2px; background:var(--text); border-radius:2px; transition:all .3s; }
-    .mobile-menu { display:none; position:fixed; top:66px; left:0; right:0; background:rgba(255,255,255,.98); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:20px 24px; z-index:99; flex-direction:column; gap:4px; }
-    .mobile-menu.open { display:flex; }
-    .mobile-menu a { color:var(--text); text-decoration:none; font-size:1rem; font-weight:600; padding:12px 0; border-bottom:1px solid var(--border); }
-    .mobile-menu a:last-child { border-bottom:none; }
-
-    /* SHARED */
-    section { padding:100px 52px; }
-    .container { max-width:1080px; margin:0 auto; }
-    .pill { display:inline-block; border-radius:50px; padding:5px 18px; font-size:.78rem; font-weight:700; letter-spacing:.8px; margin-bottom:16px; }
-    .pill-lime { background:var(--lime); }
-    .pill-teal { background:var(--teal); }
-    .pill-lav  { background:var(--lav); }
-    .pill-peach { background:var(--peach); }
-    .pill-white { background:rgba(255,255,255,.6); }
-    .sec-title { font-size:clamp(2rem,3.8vw,3rem); font-weight:900; line-height:1.18; letter-spacing:-.8px; margin-bottom:18px; }
-    .sec-sub { font-size:1rem; color:var(--muted); max-width:540px; line-height:1.85; }
-    .link-arr { display:inline-flex; align-items:center; gap:6px; margin-top:24px; font-size:.92rem; font-weight:700; color:var(--text); text-decoration:none; border-bottom:2px solid var(--text); padding-bottom:1px; transition:opacity .2s; }
-    .link-arr:hover { opacity:.5; }
-
-    /* HERO */
-    .hero { background:var(--teal); padding:148px 52px 108px; position:relative; overflow:hidden; min-height:90vh; display:flex; align-items:center; }
-    .hero-blob { position:absolute; border-radius:50%; pointer-events:none; }
-    .hero-blob-1 { width:640px; height:640px; background:var(--lav); opacity:.3; top:-220px; left:-180px; }
-    .hero-blob-2 { width:380px; height:380px; background:var(--lime); opacity:.25; bottom:-120px; right:60px; }
-    .hero-inner { position:relative; z-index:1; max-width:1080px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 420px; gap:64px; align-items:center; }
-    .hero-star { position:absolute; font-size:2rem; opacity:.4; }
-    .hero-star:nth-child(1) { top:-60px; left:-20px; transform:rotate(20deg); }
-    .hero-star:nth-child(2) { bottom:-50px; right:-10px; font-size:1.4rem; transform:rotate(-15deg); }
-    .hero-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.55); border-radius:50px; padding:6px 18px; font-size:.8rem; font-weight:700; letter-spacing:.8px; margin-bottom:22px; }
-    .hero h1 { font-size:clamp(2.6rem,5vw,4.2rem); font-weight:900; line-height:1.12; letter-spacing:-1.5px; margin-bottom:24px; }
-    .hero h1 em { font-style:normal; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:3px; }
-    .hero-desc { font-size:1.05rem; color:rgba(26,26,26,.75); line-height:1.85; max-width:500px; margin-bottom:40px; }
-    .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
-    .btn-dark { display:inline-flex; align-items:center; gap:8px; padding:14px 30px; background:var(--text); color:var(--white); border-radius:50px; font-weight:800; font-size:.95rem; text-decoration:none; transition:opacity .2s,transform .15s; }
-    .btn-dark:hover { opacity:.8; transform:translateY(-2px); }
-    .btn-white { display:inline-flex; align-items:center; gap:8px; padding:14px 30px; background:rgba(255,255,255,.55); color:var(--text); border-radius:50px; font-weight:600; font-size:.95rem; text-decoration:none; transition:background .2s; }
-    .btn-white:hover { background:rgba(255,255,255,.8); }
-    .hero-float { background:var(--white); border-radius:var(--r-lg); padding:32px 28px; box-shadow:0 16px 48px rgba(0,0,0,.1); }
-    .hero-float-title { font-size:.82rem; font-weight:700; letter-spacing:1px; color:var(--muted); margin-bottom:20px; }
-    .service-list { display:flex; flex-direction:column; gap:10px; }
-    .service-item { display:flex; align-items:center; gap:14px; background:var(--light); border-radius:14px; padding:14px 16px; text-decoration:none; color:var(--text); transition:background .2s,transform .15s; }
-    .service-item:hover { background:#ececec; transform:translateX(-3px); }
-    .s-icon { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--teal); flex-shrink:0; }
-    .s-icon svg { width:17px; height:17px; }
-    .s-text h4 { font-size:.9rem; font-weight:800; margin-bottom:2px; }
-    .s-text p { font-size:.78rem; color:var(--muted); line-height:1.35; }
-
-    /* SERVICES */
-    .services { background:var(--white); }
-    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
-    .serv-card { border-radius:var(--r-lg); padding:40px 32px; position:relative; overflow:hidden; text-decoration:none; color:var(--text); display:block; transition:transform .2s,box-shadow .2s; }
-    .serv-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.1); }
-    .serv-card:nth-child(1) { background:var(--teal); }
-    .serv-card:nth-child(2) { background:var(--lav); }
-    .serv-card:nth-child(3) { background:var(--lime); }
-    .serv-deco { position:absolute; top:16px; left:16px; font-size:1.3rem; opacity:.35; }
-    .serv-icon { width:52px; height:52px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.3); border-radius:14px; margin-bottom:20px; }
-    .serv-icon svg { width:26px; height:26px; }
-    .serv-card h3 { font-size:1.2rem; font-weight:900; margin-bottom:10px; }
-    .serv-card p { font-size:.9rem; color:rgba(26,26,26,.75); line-height:1.7; margin-bottom:20px; }
-    .serv-link { font-size:.88rem; font-weight:800; display:inline-flex; align-items:center; gap:6px; border-bottom:2px solid currentColor; padding-bottom:1px; }
-
-    /* BENEFITS */
-    .benefits { background:var(--light); }
-    .benefits-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:52px; }
-    .benefit-card { background:var(--white); border-radius:var(--r); padding:32px 26px; position:relative; overflow:hidden; transition:transform .2s,box-shadow .2s; }
-    .benefit-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,.08); }
-    .benefit-card::before { content:''; position:absolute; top:0; right:0; width:80px; height:80px; border-radius:0 var(--r) 0 80px; }
-    .benefit-card:nth-child(1)::before { background:var(--teal); opacity:.4; }
-    .benefit-card:nth-child(2)::before { background:var(--lav); opacity:.4; }
-    .benefit-card:nth-child(3)::before { background:var(--lime); opacity:.5; }
-    .b-icon { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:12px; margin-bottom:14px; }
-    .b-icon svg { width:22px; height:22px; }
-    .benefit-card:nth-child(1) .b-icon { background:rgba(168,224,220,.4); }
-    .benefit-card:nth-child(2) .b-icon { background:rgba(197,184,232,.4); }
-    .benefit-card:nth-child(3) .b-icon { background:rgba(212,232,74,.45); }
-    .benefit-card h3 { font-size:1rem; font-weight:800; margin-bottom:8px; }
-    .benefit-card p { font-size:.88rem; color:var(--muted); line-height:1.65; }
-
-    /* QUOTE */
-    .quote-sec { background:var(--lime); padding:88px 52px; text-align:center; position:relative; overflow:hidden; }
-    .quote-sec .deco-q { font-size:14rem; font-weight:900; color:rgba(0,0,0,.06); line-height:.7; position:absolute; top:20px; right:60px; font-family:Georgia,serif; }
-    .quote-sec blockquote { font-size:clamp(1.8rem,4vw,3rem); font-weight:900; line-height:1.25; color:var(--text); max-width:720px; margin:0 auto 20px; position:relative; z-index:1; letter-spacing:-.5px; }
-    .quote-sec cite { font-size:.88rem; font-weight:600; color:rgba(26,26,26,.6); font-style:normal; position:relative; z-index:1; }
-
-    /* ABOUT SNIPPET */
-    .about-snip { background:var(--lav); position:relative; overflow:hidden; }
-    .about-snip .deco { position:absolute; font-size:2rem; opacity:.3; }
-    .about-snip .deco:nth-child(1) { top:40px; left:52px; transform:rotate(15deg); }
-    .about-snip .deco:nth-child(2) { bottom:50px; right:80px; transform:rotate(-20deg); }
-    .about-snip .container { position:relative; z-index:1; }
-    .about-grid { display:grid; grid-template-columns:300px 1fr; gap:72px; align-items:center; }
-    .about-card { background:var(--white); border-radius:var(--r-lg); padding:32px 28px; box-shadow:0 10px 36px rgba(0,0,0,.09); text-align:center; }
-    .about-photo { width:100%; aspect-ratio:1; border-radius:var(--r); background:var(--teal); display:flex; align-items:center; justify-content:center; font-size:5rem; margin-bottom:20px; overflow:hidden; }
-    .about-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; }
-    .about-card h3 { font-size:1.25rem; font-weight:900; margin-bottom:4px; }
-    .about-card .role { font-size:.84rem; color:var(--muted); font-weight:500; margin-bottom:16px; }
-    .tag-row { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
-    .tag { background:var(--lav); border-radius:50px; padding:5px 13px; font-size:.75rem; font-weight:700; }
-    .about-text p { font-size:1rem; color:rgba(26,26,26,.8); line-height:1.85; margin-bottom:16px; }
-    .about-text p strong { color:var(--text); font-weight:800; }
-
-    /* CTA */
-    .cta-sec { background:var(--white); }
-    .cta-box { background:var(--teal); border-radius:var(--r-lg); padding:72px 64px; text-align:center; position:relative; overflow:hidden; max-width:720px; margin:0 auto; }
-    .cta-box .deco { position:absolute; font-size:1.6rem; opacity:.3; }
-    .cta-box .deco:nth-child(1) { top:24px; left:24px; }
-    .cta-box .deco:nth-child(2) { bottom:24px; right:24px; }
-    .cta-box h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:900; margin-bottom:14px; letter-spacing:-.5px; }
-    .cta-box p { font-size:1rem; color:rgba(26,26,26,.72); margin-bottom:36px; }
-    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-
-    /* FOOTER */
-    footer { background:var(--text); padding:48px 52px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
-    .footer-logo { display:flex; align-items:center; }
-    .footer-links { display:flex; gap:20px; flex-wrap:wrap; }
-    footer a { color:rgba(255,255,255,.6); text-decoration:none; font-size:.88rem; }
-    footer a:hover { color:var(--white); }
-    .footer-copy { color:rgba(255,255,255,.3); font-size:.8rem; width:100%; text-align:center; }
-    .footer-social { display:flex; gap:10px; }
-    .footer-social a { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.1); transition:background .2s,color .2s; }
-    .footer-social a:hover { background:rgba(255,255,255,.2); color:var(--white); }
-    .footer-social svg { width:16px; height:16px; stroke:rgba(255,255,255,.65); }
-    .footer-social a:hover svg { stroke:var(--white); }
-
-    /* RESPONSIVE */
-    @media (max-width:960px) {
-      nav { padding:0 20px; }
-      .nav-links, .nav-cta { display:none; }
-      .hamburger { display:flex; }
-      section { padding:72px 24px; }
-      .hero { padding:130px 24px 80px; min-height:auto; }
-      .hero-inner { grid-template-columns:1fr; }
-      .hero-float { display:none; }
-      .services-grid, .benefits-grid { grid-template-columns:1fr 1fr; }
-      .about-grid { grid-template-columns:1fr; gap:36px; }
-      .cta-box { padding:48px 32px; }
-      footer { padding:36px 24px; }
-      .quote-sec { padding:72px 24px; }
-    }
-    @media (max-width:600px) {
-      .services-grid, .benefits-grid { grid-template-columns:1fr; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>טווים חשיבה | לחשוב אחרת. לפעול חכם.</title>
+<meta name="description" content="סדנאות חווייתיות, קורס מנהלים וייעוץ ארגוני בשיטת כובעי החשיבה. זוהר סלע לוי, יועצת ארגונית MA." />
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="d.css" />
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="hero phero">
+  <div class="top">
+    <a class="mark" href="index.html"><img src="logo.png" alt="טווים חשיבה, לדף הבית" width="150" height="28" /></a>
+    <nav aria-label="ניווט ראשי"><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a><a class="btn" href="contact.html">צור קשר</a></nav>
+    <details class="menu"><summary>תפריט</summary><div class="panel"><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a><a href="contact.html">צור קשר</a></div></details>
+  </div>
+  <div class="disc big" aria-hidden="true" style="background:var(--drawing)"><img src="zohar.png" alt="" width="821" height="636" /></div>
+  <div class="copy">
+    <h1><span class="line"><span data-line style="--i:0">לחשוב אחרת.</span></span><span class="line"><span data-line style="--i:1">לפעול חכם.</span></span></h1>
+    <p>סדנאות חווייתיות, קורס מנהלים וייעוץ ארגוני, שמלמדים צוותים לחשוב יחד, להחליט מהר ולפעול.</p>
+    <div class="acts"><a class="btn" href="contact.html">לתיאום שיחת היכרות</a></div>
+  </div>
+</header>
+<main id="main">
+  <section aria-label="פתיחה">
+    <div class="tiles">
+      <div class="t-a" data-reveal><h2>60,000<br />מחשבות</h2></div>
+      <div class="t-b" data-reveal style="--i:1"><span>ביום.</span></div>
+      <div class="t-c" data-reveal style="--i:2"><img src="quote-banner.png" alt="איור של שני אנשים משוחחים" width="1582" height="487" loading="lazy" /></div>
+    </div>
+    <div class="tiles-text">
+      <p data-reveal>רובן חולפות, חלקן עוצרות אותנו, ורק מעטות הופכות לתוצאות. האתגר האמיתי הוא לא לעשות יותר, אלא לחשוב נכון. ב״טווים חשיבה״ לומדים את זה דרך משחק ולא דרך הרצאה: המחסומים יורדים, דפוסי עבודה שהיו מוסתרים עולים לשולחן, ומנסים חלופות בסביבה בטוחה. ככה נוצרת מחויבות אמיתית לשינוי, והמשתתפים יוצאים עם כלים שמשתמשים בהם כבר ביום שאחרי, בישיבת הצוות, בהחלטה הבאה ובפרויקט שנתקע.</p>
+    </div>
+  </section>
 
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="logo"><img src="logo.png" alt="טווים חשיבה" style="height:36px;display:block;" /></a>
-  <ul class="nav-links">
-    <li><a href="yiutz.html">ייעוץ ארגוני</a></li>
-    <li><a href="sadnaot.html">סדנאות ▾</a>
-      <div class="dropdown">
-        <a href="sadna-kobaat.html">כובעי חשיבה</a>
-        <a href="sadna-tzevet.html">עבודת צוות</a>
-        <a href="sadna-mapa.html">מפת חשיבה</a>
-        <a href="sadna-pitaron.html">פתרון בעיות</a>
-      </div>
-    </li>
-    <li><a href="kurs.html">קורסים ▾</a>
-      <div class="dropdown">
-        <a href="kurs.html">קורס מנהלים</a>
-      </div>
-    </li>
-    <li><a href="about.html">אודותנו</a></li>
-    <li><a href="articles.html">מאמרים ▾</a>
-      <div class="dropdown">
-        <a href="articles.html">חשיבה יצירתית בצוותים</a>
-        <a href="articles.html">קיום ישיבות אפקטיביות</a>
-        <a href="articles.html">סיעור מוחות אפקטיבי</a>
-        <a href="articles.html">צוות מנצח</a>
-      </div>
-    </li>
-  </ul>
-  <a href="contact.html" class="nav-cta">צור קשר ←</a>
-  <button class="hamburger" aria-label="פתח תפריט" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="mobile-menu">
-  <a href="index.html">דף בית</a>
-  <a href="yiutz.html">ייעוץ ארגוני</a>
-  <a href="sadnaot.html">סדנאות</a>
-  <a href="kurs.html">קורסים</a>
-  <a href="about.html">אודותנו</a>
-  <a href="articles.html">מאמרים</a>
-  <a href="contact.html">צור קשר</a>
-</div>
+  <section class="poster" id="list" aria-label="שירותים">
+    <a href="yiutz.html" data-reveal><b>ייעוץ ארגוני</b><span>כל שכבות הארגון בונות תוכנית אחת</span></a>
+    <a href="sadna-kobaat.html" data-reveal><b>כובעי החשיבה</b><span>סדנה: החלטות חדות ומאוזנות</span></a>
+    <a href="sadna-tzevet.html" data-reveal><b>צוות חושב</b><span>סדנה: משחק קופסה, עבודה משותפת</span></a>
+    <a href="sadna-mapa.html" data-reveal><b>מפת חשיבה</b><span>סדנה: ניהול פרויקטים חזותי</span></a>
+    <a href="sadna-pitaron.html" data-reveal><b>סדנת פתרון</b><span>סדנה: חלופות במקום חסמים</span></a>
+    <a href="kurs.html" data-reveal><b>קורס מנהלים</b><span>שלושה מפגשים</span></a>
+    <p class="note" data-reveal>המחיר נקבע לפי היקף התהליך וצורכי הארגון. אחרי שיחת ההיכרות מקבלים הצעת מחיר מותאמת.</p>
+  </section>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
-  <div class="hero-inner">
-    
-    
+  <section class="cpage" style="background:var(--lav)" id="hats">
+    <div class="side" data-reveal>
+      <p>ככה נראית דקה מתוך סדנה. כתבו החלטה שאתם מתלבטים בה, ובחרו כובע.</p>
+      <label for="dilemma">ההחלטה שלכם</label>
+      <input id="dilemma" type="text" maxlength="80" placeholder="למשל: לפתוח סניף שני" autocomplete="off" />
+    </div>
     <div>
-      <h1>לחשוב <em>אחרת</em>.<br/>לפעול חכם.<br/>להצליח יותר.</h1>
-      <p class="hero-desc">בכל יום אנחנו חושבים כ-60,000 מחשבות. רובן חולפות, חלקן מעכבות אותנו, ורק מעטות הופכות לתוצאות. האתגר האמיתי הוא לא "לעשות יותר" — אלא לחשוב נכון.</p>
-      <div class="hero-btns">
-        <a href="sadnaot.html" class="btn-dark">הסדנאות שלנו ←</a>
-        <a href="yiutz.html" class="btn-white">ייעוץ ארגוני</a>
-      </div>
+      <h2 data-reveal>שאלה אחת,<br />שישה כובעים</h2>
+      <div class="hatlist" id="hatlist" data-reveal style="--i:1"></div>
+      <div class="q" aria-live="polite"><strong id="q">מה אנחנו יודעים בוודאות, ומה עוד חסר לנו כדי להחליט?</strong><small>שאלה על <span id="d">ההחלטה שלכם</span></small></div>
     </div>
-    <div class="hero-float">
-      <p class="hero-float-title">מה אנחנו מציעים</p>
-      <div class="service-list">
-        <a href="yiutz.html" class="service-item">
-          <span class="s-icon"><i data-lucide="building-2"></i></span>
-          <div class="s-text"><h4>ייעוץ ארגוני</h4><p>שינוי מהיר, ממוקד ומשתף — מבפנים החוצה</p></div>
-        </a>
-        <a href="sadnaot.html" class="service-item">
-          <span class="s-icon"><i data-lucide="gamepad-2"></i></span>
-          <div class="s-text"><h4>סדנאות חווייתיות</h4><p>למידה דרך משחק שמשאירה חותם</p></div>
-        </a>
-        <a href="kurs.html" class="service-item">
-          <span class="s-icon"><i data-lucide="graduation-cap"></i></span>
-          <div class="s-text"><h4>קורס מנהלים</h4><p>לחשוב אחרת, להוביל אחרת — 3 מפגשים</p></div>
-        </a>
-      </div>
+  </section>
+
+  <section class="quote" aria-label="ציטוט"><img src="quote-banner.png" alt="״אם כולם חושבים אותו הדבר, אז מישהו לא חושב.״ גנרל ג׳ורג׳ פטון" width="1582" height="487" loading="lazy" data-reveal /></section>
+
+  <section class="stairs" aria-label="שלבים"><div class="step" data-reveal><h3>קודם משחקים.</h3><p>התהליך מתחיל בחוויה, לא בהרצאה. משחק ייחודי חושף את דינמיקת הארגון מבפנים.</p></div><div class="step" data-reveal><h3>אחר כך ממקדים.</h3><p>בוחרים מה בודקים: פערים בין צוותים, יעדים שלא מתממשים, תקשורת שנתקעת.</p></div><div class="step" data-reveal><h3>ואז חושבים יחד.</h3><p>חשיבה מובנית בשיטת כובעי החשיבה, כובע אחרי כובע, עד שהתמונה מלאה.</p></div><div class="step" data-reveal><h3>ובונים תוכנית.</h3><p>לא מצגת ולא דוח: תוכנית פעולה שהצוות בנה יחד ומחויב אליה.</p></div></section>
+
+  <section class="about" id="about">
+    <h2 data-reveal>נעים מאוד,<br />אני זוהר.</h2>
+    <p class="lead" data-reveal style="--i:1">אני מחברת בין היכולת האנושית לחלום לבין הכלים הפרקטיים שהופכים חלום למטרה מדידה, מתוך אמונה שחשיבה יעילה היא המפתח לפוטנציאל שעוד לא נוצל.</p>
+    <div class="photo" data-reveal>
+      <img src="pro.png" alt="זוהר סלע לוי" width="800" height="800" loading="lazy" />
+      <p>מגיעה מעולמות האימון והפיתוח האישי, עם ניסיון בליווי תהליכים קהילתיים וארגוניים. <a href="about.html">הסיפור המלא</a></p>
     </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services">
-  <div class="container">
-    <h2 class="sec-title">שלושה כלים.<br/>תוצאה אחת.</h2>
-    <p class="sec-sub">כל שירות מותאם לצרכים שונים — ויחד הם יוצרים מערכת שלמה לפיתוח חשיבה אפקטיבית.</p>
-    <div class="services-grid">
-      <a href="yiutz.html" class="serv-card">
-        
-        <div class="serv-icon"><i data-lucide="building-2"></i></div>
-        <h3>ייעוץ ארגוני</h3>
-        <p>תהליך ממוקד שמאפשר לכל שכבות הארגון לקחת חלק בזיהוי האתגרים ובבניית הפתרון. שינוי שמחזיק לאורך זמן.</p>
-        <span class="serv-link">קראו עוד ←</span>
-      </a>
-      <a href="sadnaot.html" class="serv-card">
-        
-        <div class="serv-icon"><i data-lucide="gamepad-2"></i></div>
-        <h3>סדנאות</h3>
-        <p>חמש סדנאות חווייתיות — כובעי חשיבה, מפת חשיבה, פתרון בעיות, עבודת צוות ועוד. למידה שמייצרת שינוי.</p>
-        <span class="serv-link">כל הסדנאות ←</span>
-      </a>
-      <a href="kurs.html" class="serv-card">
-        
-        <div class="serv-icon"><i data-lucide="graduation-cap"></i></div>
-        <h3>קורס מנהלים</h3>
-        <p>קורס עומק בן 3 מפגשים למנהלים: חשיבה אפקטיבית, קבלת החלטות, בניית צוותים פרודוקטיביים.</p>
-        <span class="serv-link">פרטי הקורס ←</span>
-      </a>
+    <div class="aside" data-reveal style="--i:1">
+      <div class="tile"><b>6</b><span>כובעים, כלי אחד שעובד</span></div>
+      <dl class="facts">
+        <div><dt>השכלה</dt><dd>MA בייעוץ ארגוני</dd></div>
+        <div><dt>שירות</dt><dd>רס״ן במילואים</dd></div>
+        <div><dt>הכשרה</dt><dd>כובעי החשיבה, אימון</dd></div>
+        <div><dt>קהלים</dt><dd>ארגונים, חינוך, נוער</dd></div>
+      </dl>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- BENEFITS -->
-<section class="benefits">
-  <div class="container">
-    <span class="pill pill-teal">למה טווים חשיבה</span>
-    <h2 class="sec-title">מה תרוויחו</h2>
-    <p class="sec-sub">שלושה תחומים שמשתנים כשמפתחים חשיבה אפקטיבית.</p>
-    <div class="benefits-grid">
-      <div class="benefit-card">
-        <div class="b-icon"><i data-lucide="brain"></i></div>
-        <h3>שיפור מיומנויות חשיבה</h3>
-        <p>חשיבה כוללת ניתוח מידע. על ידי לימוד טכניקות ואסטרטגיות חשיבה שונות, אתם משפרים את יכולתכם לחשוב בהיגיון, לפתור בעיות ולקבל החלטות מושכלות.</p>
-      </div>
-      <div class="benefit-card">
-        <div class="b-icon"><i data-lucide="lightbulb"></i></div>
-        <h3>הגברת יצירתיות וחדשנות</h3>
-        <p>קבלת כלים שמעוררים יצירתיות ומעודדים חשיבה חדשנית. לחשוב מחוץ לקופסה, לייצר רעיונות חדשים ולטפל באתגרים מנקודות מבט שונות.</p>
-      </div>
-      <div class="benefit-card">
-        <div class="b-icon"><i data-lucide="handshake"></i></div>
-        <h3>תקשורת ושיתוף פעולה</h3>
-        <p>חשיבה אפקטיבית הולכת יד ביד עם תקשורת יעילה. נלמד לבטא רעיונות בצורה ברורה ולתרום ביעילות במסגרות צוות.</p>
-      </div>
+  <section class="close" aria-label="יצירת קשר">
+    <div class="say" data-reveal>
+      <p>מספרים לי מה תקוע אצלכם, ואני מציעה איזה כלי יזיז את זה. הצעד הראשון: <a href="contact.html">לתאם שיחת היכרות קצרה</a>.</p>
+      <p>בלי התחייבות. <a href="tel:0542599005">054-2599005</a> · <a href="mailto:info@k2think.com">info@k2think.com</a></p>
     </div>
-  </div>
-</section>
-
-<!-- QUOTE -->
-<section class="quote-sec" style="padding:0;overflow:hidden;">
-  <img src="quote-banner.png" alt="אם כולם חושבים אותו הדבר, אז מישהו לא חושב" style="width:100%;display:block;" />
-</section>
-
-<!-- ABOUT SNIPPET -->
-<section class="about-snip">
-  
-  
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="about-photo">
-          <img src="pro.png" alt="זוהר סלע לוי" onerror="this.style.display='none'" />
-        </div>
-        <h3>זוהר סלע לוי</h3>
-        <p class="role">יועצת ארגונית MA | רס"ן במיל'</p>
-        <div class="tag-row">
-          <span class="tag">ייעוץ ארגוני</span>
-          <span class="tag">פיתוח מנהלים</span>
-          <span class="tag">כובעי חשיבה</span>
-          <span class="tag">אימון אישי</span>
-        </div>
-      </div>
-      <div class="about-text">
-        <span class="pill pill-white">אודותנו</span>
-        <h2 class="sec-title">חשיבה אפקטיבית היא המפתח</h2>
-        <p>ב"טווים חשיבה", אנו מאמינות שחשיבה אפקטיבית היא המפתח לפריצת דרך ולהישגים יוצאי דופן. אנו מתמחות בסדנאות דינמיות וחווייתיות המעצימות ארגונים עסקיים, מוסדות חינוך ובני נוער לפתח מיומנויות חשיבה מתקדמות.</p>
-        <p>אני מחברת בין היכולת האנושית לחלום לבין הכלים הפרקטיים הדרושים כדי להפוך את החלום למטרה מדידה, מתוך אמונה ש<strong>חשיבה יעילה היא המפתח למיצוי פוטנציאל שטרם מנוצל.</strong></p>
-        <a href="about.html" class="link-arr">קראו עוד עלינו ←</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-sec">
-  <div class="container">
-    <div class="cta-box">
-      
-      
-      <h2>מוכנים להתחיל לחשוב אחרת?</h2>
-      <p>השאירו פרטים ואחזור אליכם לשיחת היכרות קצרה — ללא התחייבות.</p>
-      <div class="cta-btns">
-        <a href="contact.html" class="btn-dark">יצירת קשר ←</a>
-        <a href="sadnaot.html" class="btn-white">כל הסדנאות</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
+    <div class="face"><img src="pro.png" alt="זוהר סלע לוי" width="800" height="800" loading="lazy" /></div>
+  </section>
+</main>
 <footer>
-  <a href="index.html" class="footer-logo"><img src="logo.png" alt="טווים חשיבה" style="height:32px;display:block;filter:brightness(0) invert(1);" /></a>
-  <div class="footer-links">
-    <a href="yiutz.html">ייעוץ ארגוני</a>
-    <a href="sadnaot.html">סדנאות</a>
-    <a href="kurs.html">קורסים</a>
-    <a href="about.html">אודותנו</a>
-    <a href="articles.html">מאמרים</a>
-    <a href="mailto:info@k2think.com">info@k2think.com</a>
-    <a href="tel:0542599005">054-2599005</a>
-  </div>
-  <div class="footer-social"><a href="https://www.instagram.com/k2think_/" target="_blank" rel="noopener" aria-label="אינסטגרם"><i data-lucide="instagram"></i></a><a href="https://www.facebook.com/profile.php?id=61560121213511" target="_blank" rel="noopener" aria-label="פייסבוק"><i data-lucide="facebook"></i></a></div>
-    <div class="footer-legal">
-    <a href="privacy.html">מדיניות פרטיות</a>
-    <a href="terms.html">תקנון ותנאי שימוש</a>
-    <a href="accessibility.html">הצהרת נגישות</a>
-  </div>
-  <p class="footer-copy">© 2026 טווים חשיבה | זוהר סלע לוי | עוסק מורשה 20146366</p>
+  <div class="f-say"><p>סדנאות, קורס מנהלים וייעוץ ארגוני בשיטת כובעי החשיבה.</p><small>© 2026 טווים חשיבה · זוהר סלע לוי · עוסק מורשה 20146366</small></div>
+  <nav class="f-nav" aria-label="שירותים"><span>שירותים</span><a href="yiutz.html">ייעוץ ארגוני</a><a href="sadnaot.html">סדנאות</a><a href="kurs.html">קורס מנהלים</a><a href="about.html">אודות</a><a href="articles.html">מאמרים</a></nav>
+  <nav class="f-legal" aria-label="סדנאות ומידע"><span>סדנאות</span><a href="sadna-kobaat.html">כובעי החשיבה</a><a href="sadna-tzevet.html">צוות חושב</a><a href="sadna-mapa.html">מפת חשיבה</a><a href="sadna-pitaron.html">סדנת פתרון</a></nav>
+  <div class="f-mail"><span>כתבו או התקשרו</span><a href="mailto:info@k2think.com">info@k2think.com</a><a href="tel:0542599005">054-2599005</a></div>
+  <div class="f-word"><img src="logo.png" alt="טווים חשיבה" width="546" height="104" loading="lazy" /></div>
+  <div class="f-small"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תקנון</a><a href="accessibility.html">הצהרת נגישות</a><a href="https://www.instagram.com/k2think_/">אינסטגרם</a><a href="https://www.facebook.com/profile.php?id=61560121213511">פייסבוק</a></div>
+  <a class="f-go" href="contact.html"><b>בואו נדבר</b><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M44 12 12 44M12 18v26h26" fill="none" stroke="currentColor" stroke-width="4" /></svg></a>
 </footer>
-
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script>lucide.createIcons({attrs:{strokeWidth:1.6}});</script>
+<script src="d.js"></script>
 </body>
 </html>
