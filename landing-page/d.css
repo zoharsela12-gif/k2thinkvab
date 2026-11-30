@@ -80,7 +80,7 @@ main, .phero { position: relative; z-index: 1; }
 .t-a { grid-column: 1 / 9; grid-row: 1 / 3; background: var(--peach); }
 .t-b { grid-column: 9 / 13; grid-row: 1; background: var(--teal); }
 .t-c { grid-column: 9 / 13; grid-row: 2; padding: 0 !important; background: var(--banner); }
-.t-c img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.t-c img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 .t-a h2, .t-b span { font-size: var(--step-poster); line-height: .88; letter-spacing: -0.045em; font-weight: 900; }
 .tiles-text { display: grid; grid-template-columns: repeat(12, 1fr); padding: 72px var(--m) 110px; background: var(--ground); margin: 0 8px; }
 .tiles-text p { grid-column: 7 / 13; font-size: var(--step-lead); line-height: 1.45; max-width: 52ch; }
@@ -89,7 +89,7 @@ main, .phero { position: relative; z-index: 1; }
 .poster { background: var(--lime); padding: 96px var(--m); }
 .poster a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; text-decoration: none; padding-block: 2px; }
 .poster a b { font-size: var(--step-poster); font-weight: 900; letter-spacing: -0.04em; line-height: .98; transition: color 120ms ease; }
-.poster a span { font-size: var(--step-lead); font-weight: 700; text-align: left; max-width: 24ch; line-height: 1.25; }
+.poster a span { font-size: var(--step-lead); font-weight: 700; text-align: start; flex: 0 0 24ch; line-height: 1.25; }
 .poster a:hover b, .poster a:focus-visible b { color: var(--paper); }
 .poster .note { color: var(--ink); }
 
@@ -263,9 +263,9 @@ footer nav span { display: block; font-weight: 700; margin-bottom: 6px; }
   .tiles-text { padding: 40px 20px 72px; margin: 0 6px; }
   .tiles-text p { grid-column: 1 / -1; font-size: var(--step-body); }
   .poster { padding-block: 64px; }
-  .poster a { flex-direction: column; gap: 2px; margin-bottom: 20px; }
+  .poster a { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 20px; }
   .poster a b { font-size: 12vw; }
-  .poster a span { text-align: start; font-size: var(--step-body); }
+  .poster a span { text-align: start; flex: none; font-size: var(--step-body); }
   .sec, .cpage { grid-template-columns: minmax(0, 1fr); padding-block: 88px; }
   .sec > .side { order: 2; padding: 24px 0 0; font-size: var(--step-body); }
   .sec > .side > p:first-child { display: none; }
